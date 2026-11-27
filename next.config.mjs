@@ -13,7 +13,7 @@ const nextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    qualities: [75, 78, 80, 85, 90, 95, 100],
+    qualities: [75, 78, 80, 82, 85, 90, 95, 100],
   },
   async redirects() {
     const crmUrl = (process.env.NEXT_PUBLIC_CRM_URL || 'http://localhost:3001').replace(/\/+$/, '');
