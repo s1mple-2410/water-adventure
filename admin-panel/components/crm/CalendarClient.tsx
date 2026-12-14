@@ -178,9 +178,11 @@ export default function CalendarClient({ deals }: { deals: CrmDeal[] }) {
 
         <section className="rounded-[18px] border border-[#ECECEC] bg-white p-6">
           <div className="mb-4 flex items-center justify-between border-b border-[#ECECEC] pb-3">
-            <div>
+            <div className="flex items-center gap-2">
               <h3 className="font-sans text-[17px] font-semibold text-[#111111]">{formatShortDate(selectedDay)}</h3>
-              <p className="text-[13px] text-[#8A8A8A]">{dayDeals.length} scheduled booking(s)</p>
+              <span className="rounded-lg bg-[#F4F4F4] px-2 py-0.5 text-[12px] font-medium text-[#555555]">
+                {dayDeals.length}
+              </span>
             </div>
             <Link href="/deals" className="text-[13px] text-[#8A8A8A] hover:text-[#111111]">
               All Deals

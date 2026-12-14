@@ -296,12 +296,7 @@ export default function SafetyClient({
   return (
     <div className="grid gap-5">
       <div className="hidden items-center justify-between lg:flex">
-        <div className="flex items-center gap-3">
-          <h1 className="font-sans text-[22px] font-semibold text-[#111111]">Safety Control</h1>
-          <span className="rounded-lg bg-white px-2.5 py-0.5 text-[13px] font-medium text-[#8A8A8A] ring-1 ring-[#ECECEC]">
-            Weather &amp; Sea-Condition Override
-          </span>
-        </div>
+        <h1 className="font-sans text-[22px] font-semibold text-[#111111]">Safety Control</h1>
         {notice && (
           <span className="rounded-lg bg-[#111111] px-3 py-1.5 text-[12px] font-medium text-white">
             {notice}
@@ -807,7 +802,7 @@ export default function SafetyClient({
         title={msgModal ? `Send ${msgModal.channel} Safety Update` : 'Send Update'}
         subtitle={
           msgModal
-            ? `${msgModal.impact.contactName} (${msgModal.impact.phone || 'No phone'}) · Includes new time, JBR pin & safety rules`
+            ? `${msgModal.impact.contactName}${msgModal.impact.phone ? ` · ${msgModal.impact.phone}` : ''}`
             : undefined
         }
         maxWidth="max-w-xl"

@@ -239,8 +239,7 @@ export default function LeadDetailClient({
                   placeholder="Add a comment, call summary, or WhatsApp note..."
                   className="w-full resize-none border-0 bg-transparent text-[13px] text-[#111111] placeholder:text-[#8A8A8A] focus:outline-none"
                 />
-                <div className="mt-2 flex items-center justify-between border-t border-[#ECECEC] pt-2.5">
-                  <span className="text-[12px] text-[#8A8A8A]">Logged to Lead timeline</span>
+                <div className="mt-2 flex items-center justify-end border-t border-[#ECECEC] pt-2.5">
                   <button
                     type="submit"
                     className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#111111] px-3.5 py-1.5 text-[12px] font-medium text-white"
@@ -482,7 +481,6 @@ export default function LeadDetailClient({
         open={convertOpen}
         onClose={() => setConvertOpen(false)}
         title="Convert Lead to Booking Deal"
-        subtitle={`Creates a Contact for ${lead.fullName} and adds a Deal to the pipeline`}
       >
         <form onSubmit={handleConvert} className="grid gap-3.5 text-[14px]">
           <div>

@@ -658,7 +658,6 @@ export default function InvoicesClient({
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title="New Customer Bill / Invoice"
-        subtitle="Create a bill for walk-in riders, group packages, or custom bookings"
       >
         <form onSubmit={handleCreate} className="grid gap-3.5 text-[14px]">
           <div>

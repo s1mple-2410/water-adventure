@@ -197,8 +197,7 @@ export default function DealDetailClient({
                   placeholder="Add slot confirmation note, weather update, or guest message..."
                   className="w-full resize-none border-0 bg-transparent text-[13px] text-[#111111] placeholder:text-[#8A8A8A] focus:outline-none"
                 />
-                <div className="mt-2 flex items-center justify-between border-t border-[#ECECEC] pt-2.5">
-                  <span className="text-[12px] text-[#8A8A8A]">Visible to operations team</span>
+                <div className="mt-2 flex items-center justify-end border-t border-[#ECECEC] pt-2.5">
                   <button
                     type="submit"
                     className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#111111] px-3.5 py-1.5 text-[12px] font-medium text-white"
@@ -494,7 +493,6 @@ export default function DealDetailClient({
         open={lostReason !== null}
         onClose={() => setLostReason(null)}
         title="Cancellation Reason"
-        subtitle="Record why this booking was cancelled"
       >
         <div className="space-y-4">
           <select

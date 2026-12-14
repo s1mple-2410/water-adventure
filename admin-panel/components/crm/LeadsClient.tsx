@@ -427,7 +427,6 @@ export default function LeadsClient({
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title="Add Lead"
-        subtitle="Log an enquiry from WhatsApp, walk-in, phone, or website"
       >
         <form onSubmit={handleCreate} className="grid gap-3.5 text-[14px]">
           <div className="grid grid-cols-2 gap-3">

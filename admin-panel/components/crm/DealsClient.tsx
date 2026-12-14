@@ -427,7 +427,6 @@ export default function DealsClient({
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title="Add Booking Deal"
-        subtitle="Log a walk-in, phone, or concierge water sports booking"
       >
         <form onSubmit={handleCreate} className="grid gap-3.5 text-[14px]">
           <div>
@@ -591,7 +590,6 @@ export default function DealsClient({
         open={Boolean(lostModal)}
         onClose={() => setLostModal(null)}
         title="Cancellation Reason"
-        subtitle="Record why this booking deal was cancelled"
       >
         {lostModal && (
           <div className="space-y-4">

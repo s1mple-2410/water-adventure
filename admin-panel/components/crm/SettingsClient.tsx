@@ -145,12 +145,7 @@ export default function SettingsClient({
   return (
     <div className="grid gap-5">
       <div className="hidden items-center justify-between lg:flex">
-        <div className="flex items-center gap-3">
-          <h1 className="font-sans text-[22px] font-semibold text-[#111111]">Settings</h1>
-          <span className="rounded-lg bg-white px-2.5 py-0.5 text-[13px] font-medium text-[#8A8A8A] ring-1 ring-[#ECECEC]">
-            CRM Configuration
-          </span>
-        </div>
+        <h1 className="font-sans text-[22px] font-semibold text-[#111111]">Settings</h1>
         <div className="flex items-center gap-2.5">
           {error && <span className="rounded-lg bg-[#F4F4F4] px-3 py-1.5 text-[12px] font-semibold text-[#111111]">{error}</span>}
           {notice && <span className="rounded-lg bg-[#111111] px-3 py-1.5 text-[12px] font-medium text-white">{notice}</span>}
@@ -477,22 +472,17 @@ export default function SettingsClient({
           </section>
 
           <section className="rounded-[18px] border border-[#ECECEC] bg-white p-6">
-            <div className="mb-3 flex items-center gap-2">
+            <div className="mb-4 flex items-center gap-2">
               <Shield size={17} className="text-[#111111]" />
               <h2 className="font-sans text-[17px] font-semibold text-[#111111]">Admin Security</h2>
             </div>
-            <p className="mb-3 text-[13px] text-[#8A8A8A]">
-              {settings.hasCustomPassword
-                ? 'A custom CRM admin password is active. Leave blank to keep it.'
-                : 'Using environment default password. Set a new password below (min 6 characters).'}
-            </p>
             <div>
               <label className="text-[13px] text-[#8A8A8A]">New Admin Password</label>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Leave blank to keep current"
+                placeholder="Min 6 characters (leave blank to keep)"
                 className="mt-1 w-full rounded-[10px] border border-[#ECECEC] px-3 py-2"
               />
             </div>
