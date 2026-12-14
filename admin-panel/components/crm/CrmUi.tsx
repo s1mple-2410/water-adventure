@@ -282,6 +282,16 @@ export function SlideOverPanel({
   );
 }
 
+export interface CrmToastDetail {
+  message: string;
+  variant?: 'success' | 'error';
+}
+
+export function showCrmToast(message: string, variant: 'success' | 'error' = 'success') {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent<CrmToastDetail>('wad-crm-toast', { detail: { message, variant } }));
+}
+
 export function buildWhatsappUrl(phone: string, text: string): string {
   const digits = (phone || '').replace(/[^0-9]/g, '');
   const q = `?text=${encodeURIComponent(text)}`;

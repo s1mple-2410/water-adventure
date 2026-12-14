@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
+  AlertCircle,
   Bell,
   CalendarDays,
+  CheckCircle2,
   CheckSquare,
   CreditCard,
   ExternalLink,
@@ -25,7 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import type { CrmCurrency, CrmDatabase, CrmNotification } from '@/lib/crm-types';
-import { CrmCurrencyProvider, formatTimeAgo, StatusDot, useCrmMoney } from './CrmUi';
+import { CrmCurrencyProvider, formatTimeAgo, StatusDot, useCrmMoney, type CrmToastDetail } from './CrmUi';
 
 interface NavItem {
   label: string;
@@ -93,6 +95,25 @@ function CrmShellInner({
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<CrmNotification[]>(initialNotifications);
   const [db, setDb] = useState<CrmDatabase | null>(null);
+  const [toast, setToast] = useState<{ message: string; variant: 'success' | 'error' } | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const onToast = (e: Event) => {
+      const detail = (e as CustomEvent<CrmToastDetail>).detail;
+      if (!detail?.message) return;
+      setToast({ message: detail.message, variant: detail.variant ?? 'success' });
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => {
+        setToast(null);
+      }, 2800);
+    };
+    window.addEventListener('wad-crm-toast', onToast);
+    return () => {
+      window.removeEventListener('wad-crm-toast', onToast);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const loadOverview = async () => {
     try {
@@ -456,6 +477,37 @@ function CrmShellInner({
               )}
             </div>
           </div>
+        </div>
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`crm-fade-in fixed bottom-5 right-5 z-[70] flex items-center gap-2.5 rounded-[14px] border px-4 py-3 text-[13px] font-medium shadow-2xl ${
+            toast.variant === 'error'
+              ? 'border-[#D4D4D4] bg-white text-[#111111]'
+              : 'border-[#111111] bg-[#111111] text-white'
+          }`}
+        >
+          {toast.variant === 'error' ? (
+            <AlertCircle size={16} className="shrink-0 text-[#111111]" />
+          ) : (
+            <CheckCircle2 size={16} className="shrink-0 text-white" />
+          )}
+          <span>{toast.message}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            aria-label="Dismiss notification"
+            className={`ml-1 rounded-full p-0.5 transition ${
+              toast.variant === 'error'
+                ? 'text-[#8A8A8A] hover:bg-[#F4F4F4] hover:text-[#111111]'
+                : 'text-white/70 hover:bg-white/15 hover:text-white'
+            }`}
+          >
+            <X size={14} />
+          </button>
         </div>
       )}
     </div>

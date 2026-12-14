@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Banknote, CheckCircle2, Clock, Copy, CreditCard, Link2 } from 'lucide-react';
 import { CRM_CURRENCIES, type CrmCurrency, type CrmDeal, type PaymentGatewayProvider, type SafePaymentGatewayConfig } from '@/lib/crm-types';
-import { formatShortDate, useCrmMoney } from './CrmUi';
+import { formatShortDate, showCrmToast, useCrmMoney } from './CrmUi';
 
 const PROVIDERS: { id: PaymentGatewayProvider; label: string; note: string }[] = [
   { id: 'stripe', label: 'Stripe', note: 'Hosted Checkout + Apple Pay / Cards (UAE)' },
@@ -26,7 +26,6 @@ export default function PaymentsClient({
   const [secretKeyInput, setSecretKeyInput] = useState('');
   const [webhookSecretInput, setWebhookSecretInput] = useState('');
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState('');
   const [filterStatus, setFilterStatus] = useState<'all' | 'Unpaid' | 'Link Sent' | 'Paid'>('all');
 
   const stats = useMemo(() => {
@@ -50,7 +49,6 @@ export default function PaymentsClient({
   const saveConfig = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
-    setNotice('');
     try {
       const res = await fetch('/api/crm/payments', {
         method: 'PATCH',
@@ -75,7 +73,9 @@ export default function PaymentsClient({
         setConfig(data.config);
         setSecretKeyInput('');
         setWebhookSecretInput('');
-        setNotice('Payment gateway settings saved.');
+        showCrmToast('Payment gateway settings saved.');
+      } else {
+        showCrmToast('Could not save payment settings.', 'error');
       }
     } finally {
       setSaving(false);
@@ -92,6 +92,7 @@ export default function PaymentsClient({
     if (res.ok) {
       const { deal } = await res.json();
       setDeals((prev) => prev.map((d) => (d.id === dealId ? deal : d)));
+      showCrmToast('Booking payment status updated.');
     }
   };
 
@@ -102,7 +103,7 @@ export default function PaymentsClient({
 
   const copyWebhook = () => {
     navigator.clipboard?.writeText(webhookUrl);
-    setNotice('Webhook URL copied.');
+    showCrmToast('Webhook URL copied.');
   };
 
   return (
@@ -114,7 +115,6 @@ export default function PaymentsClient({
             {config.mode === 'live' ? 'Live' : 'Test Mode'}
           </span>
         </div>
-        {notice && <span className="rounded-lg bg-[#111111] px-3 py-1.5 text-[12px] font-medium text-white">{notice}</span>}
       </div>
 
       {/* Stats Card */}

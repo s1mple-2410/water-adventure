@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CreditCard, Image as ImageIcon, Plus, RotateCcw, Shield, Trash2, Upload, Users } from 'lucide-react';
 import { CRM_CURRENCIES, type CrmCurrency, type CrmUser, type SafeCrmSettings } from '@/lib/crm-types';
-import { Avatar, formatMoneyWithCurrency } from './CrmUi';
+import { Avatar, formatMoneyWithCurrency, showCrmToast } from './CrmUi';
 
 export default function SettingsClient({
   initialSettings,
@@ -21,7 +21,6 @@ export default function SettingsClient({
   const [newPassword, setNewPassword] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
-  const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
 
   const [staffForm, setStaffForm] = useState({
@@ -32,8 +31,8 @@ export default function SettingsClient({
 
   const saveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
+    const pwdChanged = newPassword.trim().length > 0;
     setSaving(true);
-    setNotice('');
     setError('');
     try {
       const res = await fetch('/api/crm/settings', {
@@ -46,12 +45,14 @@ export default function SettingsClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Could not save settings.');
+        const msg = data.error || 'Could not save settings.';
+        setError(msg);
+        showCrmToast(msg, 'error');
         return;
       }
       setSettings(data.settings);
       setNewPassword('');
-      setNotice('CRM settings saved.');
+      showCrmToast(pwdChanged ? 'Settings & new admin password saved.' : 'Changes saved successfully.');
       window.dispatchEvent(
         new CustomEvent('wad-crm-currency-updated', {
           detail: {
@@ -71,18 +72,19 @@ export default function SettingsClient({
     if (!file) return;
     setUploadingLogo(true);
     setError('');
-    setNotice('');
     try {
       const fd = new FormData();
       fd.append('file', file);
       const res = await fetch('/api/crm/logo', { method: 'POST', body: fd });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Could not upload logo.');
+        const msg = data.error || 'Could not upload logo.';
+        setError(msg);
+        showCrmToast(msg, 'error');
         return;
       }
       setSettings(data.settings);
-      setNotice('CRM logo updated.');
+      showCrmToast('Brand logo saved.');
       window.dispatchEvent(
         new CustomEvent('wad-crm-currency-updated', { detail: { logoUrl: data.logoUrl } }),
       );
@@ -96,13 +98,12 @@ export default function SettingsClient({
   const resetLogo = async () => {
     setUploadingLogo(true);
     setError('');
-    setNotice('');
     try {
       const res = await fetch('/api/crm/logo', { method: 'DELETE' });
       const data = await res.json();
       if (res.ok) {
         setSettings(data.settings);
-        setNotice('Reset to default Water Adventure logo.');
+        showCrmToast('Default brand logo restored.');
         window.dispatchEvent(
           new CustomEvent('wad-crm-currency-updated', { detail: { logoUrl: data.logoUrl } }),
         );
@@ -126,7 +127,7 @@ export default function SettingsClient({
       const data = await res.json();
       setUsers(data.users);
       setStaffForm({ name: '', email: '', role: 'Operations' });
-      setNotice('Staff member added.');
+      showCrmToast('Staff member added.');
     }
   };
 
@@ -139,6 +140,7 @@ export default function SettingsClient({
     if (res.ok) {
       const data = await res.json();
       setUsers(data.users);
+      showCrmToast('Staff member removed.');
     }
   };
 
@@ -148,7 +150,6 @@ export default function SettingsClient({
         <h1 className="font-sans text-[22px] font-semibold text-[#111111]">Settings</h1>
         <div className="flex items-center gap-2.5">
           {error && <span className="rounded-lg bg-[#F4F4F4] px-3 py-1.5 text-[12px] font-semibold text-[#111111]">{error}</span>}
-          {notice && <span className="rounded-lg bg-[#111111] px-3 py-1.5 text-[12px] font-medium text-white">{notice}</span>}
           <Link
             href="/payments"
             className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#F4F4F4] px-3.5 py-2 text-[13px] font-medium text-[#111111] hover:bg-[#E9E9E9]"

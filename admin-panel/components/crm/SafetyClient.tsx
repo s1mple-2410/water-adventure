@@ -23,7 +23,7 @@ import {
   type SafetySeverity,
   type SafetyTimeWindow,
 } from '@/lib/crm-types';
-import { buildWhatsappUrl, CrmModal, formatShortDate, formatTimeAgo, useCrmMoney } from './CrmUi';
+import { buildWhatsappUrl, CrmModal, formatShortDate, formatTimeAgo, showCrmToast, useCrmMoney } from './CrmUi';
 
 function formatDmy(iso: string): string {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -145,7 +145,9 @@ export default function SafetyClient({
   const handleDeclare = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
-      setNotice('Enter a valid date (dd-mm-yyyy or YYYY-MM-DD).');
+      const msg = 'Enter a valid date (dd-mm-yyyy or YYYY-MM-DD).';
+      setNotice(msg);
+      showCrmToast(msg, 'error');
       return;
     }
     setDeclaring(true);
@@ -169,7 +171,9 @@ export default function SafetyClient({
         setEvents((prev) => [event, ...prev]);
         setActiveEventId(event.id);
         setSelectedDealIds(new Set(event.impacts.map((i: SafetyGuestImpact) => i.dealId)));
-        setNotice(`Declared ${event.id} (${event.impacts.length} impacted booking(s)).`);
+        const msg = `Safety event declared (${event.impacts.length} impacted booking(s)).`;
+        setNotice(msg);
+        showCrmToast(msg);
       }
     } finally {
       setDeclaring(false);
@@ -196,7 +200,9 @@ export default function SafetyClient({
       if (res.ok) {
         const { event } = await res.json();
         setEvents((prev) => prev.map((ev) => (ev.id === event.id ? event : ev)));
-        setNotice(`Applied "${bulkAction}" to ${selectedDealIds.size} booking(s).`);
+        const msg = `Applied "${bulkAction}" to ${selectedDealIds.size} booking(s).`;
+        setNotice(msg);
+        showCrmToast(msg);
       }
     } finally {
       setBulkBusy(false);
@@ -258,7 +264,9 @@ export default function SafetyClient({
     if (res.ok) {
       const { event } = await res.json();
       setEvents((prev) => prev.map((ev) => (ev.id === event.id ? event : ev)));
-      setNotice(`Logged ${msgModal.channel} notification to ${msgModal.impact.contactName}.`);
+      const msg = `${msgModal.channel} notification logged.`;
+      setNotice(msg);
+      showCrmToast(msg);
       setMsgModal(null);
     }
   };
@@ -289,7 +297,9 @@ export default function SafetyClient({
     if (res.ok) {
       const { event } = await res.json();
       setEvents((prev) => prev.map((item) => (item.id === event.id ? event : item)));
-      setNotice(`Event ${event.id} marked ${event.status}.`);
+      const msg = `Safety event marked ${event.status}.`;
+      setNotice(msg);
+      showCrmToast(msg);
     }
   };
 
