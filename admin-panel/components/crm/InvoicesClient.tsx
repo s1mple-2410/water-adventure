@@ -446,9 +446,6 @@ export default function InvoicesClient({
                   >
                     <td className="whitespace-nowrap px-3 py-3.5">
                       <div className="font-mono text-[13px] font-semibold text-[#111111]">{inv.id}</div>
-                      {inv.bookingReference && (
-                        <div className="font-mono text-[11px] text-[#8A8A8A]">{inv.bookingReference}</div>
-                      )}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3.5">
                       <div className="font-semibold text-[#111111]">{inv.customerName}</div>

@@ -214,9 +214,8 @@ export default function CalendarClient({ deals }: { deals: CrmDeal[] }) {
                       {d.centre === 'jbr-1' ? 'Centre 1' : 'Centre 2'}
                     </span>
                   </div>
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="mt-3 flex items-center">
                     <StatusBadge kind="deal" status={d.status} />
-                    <span className="font-mono text-[11px] text-[#8A8A8A]">{d.reference || d.id}</span>
                   </div>
                 </Link>
               ))}

@@ -148,7 +148,6 @@ export default function ContactsClient({
                               </span>
                             )}
                           </div>
-                          <div className="font-mono text-[12px] text-[#8A8A8A]">{c.id}</div>
                         </div>
                       </Link>
                     </td>

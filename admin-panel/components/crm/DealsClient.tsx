@@ -270,8 +270,7 @@ export default function DealsClient({
                             {deal.centre === 'jbr-1' ? 'Centre 1' : 'Centre 2'}
                           </span>
                         </div>
-                        <div className="mt-2.5 flex items-center justify-between border-t border-[#ECECEC] pt-2 text-[11px] text-[#8A8A8A]">
-                          <span className="truncate font-mono">{deal.reference || deal.id}</span>
+                        <div className="mt-2.5 flex items-center justify-end border-t border-[#ECECEC] pt-2 text-[11px] text-[#8A8A8A]">
                           <span>{formatTimeAgo(deal.createdAt)}</span>
                         </div>
                       </Link>
@@ -337,10 +336,7 @@ export default function DealsClient({
                       <td className="whitespace-nowrap px-3 py-3.5">
                         <Link href={`/deals/${d.id}`} className="flex items-center gap-3">
                           <Avatar name={d.contactName} size="sm" />
-                          <div>
-                            <div className="font-semibold text-[#111111]">{d.title}</div>
-                            <div className="font-mono text-[12px] text-[#8A8A8A]">{d.reference || d.id}</div>
-                          </div>
+                          <div className="font-semibold text-[#111111]">{d.title}</div>
                         </Link>
                       </td>
                       <td className="whitespace-nowrap px-3 py-3.5">
@@ -411,7 +407,7 @@ export default function DealsClient({
                             <div>
                               <div className="font-semibold text-[#111111]">{d.title}</div>
                               <div className="text-[12px] text-[#8A8A8A]">
-                                {formatShortDate(d.bookingDate)} · {d.guests} guests · {d.reference || d.id}
+                                {formatShortDate(d.bookingDate)} · {d.guests} guests
                               </div>
                             </div>
                           </div>

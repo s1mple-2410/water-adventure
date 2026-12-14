@@ -244,10 +244,7 @@ export default function LeadsClient({
                       <td className="whitespace-nowrap px-3 py-3.5">
                         <Link href={`/leads/${lead.id}`} className="flex items-center gap-3">
                           <Avatar name={lead.fullName} size="sm" />
-                          <div>
-                            <div className="font-semibold text-[#111111]">{lead.fullName}</div>
-                            <div className="text-[12px] text-[#8A8A8A]">{lead.id}</div>
-                          </div>
+                          <div className="font-semibold text-[#111111]">{lead.fullName}</div>
                         </Link>
                       </td>
                       <td className="whitespace-nowrap px-3 py-3.5">

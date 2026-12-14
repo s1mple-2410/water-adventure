@@ -84,14 +84,6 @@ export default function CatalogClient({ rows }: { rows: CatalogRow[] }) {
                 <tr key={r.slug} className="border-b border-[#ECECEC] hover:bg-[#FAFAFA]">
                   <td className="whitespace-nowrap px-3 py-3.5">
                     <div className="font-semibold text-[#111111]">{r.name}</div>
-                    <Link
-                      href={`/activities/${r.slug}`}
-                      target="_blank"
-                      className="inline-flex items-center gap-1 text-[12px] text-[#8A8A8A] hover:text-[#111111]"
-                    >
-                      <span>/activities/{r.slug}</span>
-                      <ExternalLink size={11} />
-                    </Link>
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5 text-[#555555]">{r.category}</td>
                   <td className="whitespace-nowrap px-3 py-3.5 text-[#555555]">

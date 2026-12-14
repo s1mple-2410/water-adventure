@@ -176,9 +176,6 @@ export default function PaymentsClient({
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-[12px] text-[#8A8A8A]">
-                {PROVIDERS.find((p) => p.id === config.provider)?.note}
-              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -315,10 +312,7 @@ export default function PaymentsClient({
         {/* Booking Payments Ledger */}
         <section className="rounded-[18px] border border-[#ECECEC] bg-white p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="font-sans text-[17px] font-semibold text-[#111111]">Booking Payments</h2>
-              <p className="text-[13px] text-[#8A8A8A]">Track and update payment collection per booking</p>
-            </div>
+            <h2 className="font-sans text-[17px] font-semibold text-[#111111]">Booking Payments</h2>
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value as 'all' | 'Unpaid' | 'Link Sent' | 'Paid')}

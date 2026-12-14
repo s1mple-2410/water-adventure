@@ -26,11 +26,6 @@ export default function DashboardClient({ initialDb }: { initialDb: CrmDatabase 
   const [panelPayment, setPanelPayment] = useState<CrmDeal['paymentStatus']>('Unpaid');
   const [saving, setSaving] = useState(false);
 
-  const weekOrders = useMemo(() => {
-    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
-    return db.deals.filter((d) => new Date(d.createdAt).getTime() >= cutoff).length;
-  }, [db.deals]);
-
   const stats = useMemo(() => {
     const valid = db.deals.filter((d) => d.status !== 'Cancelled');
     const totalAED = valid.reduce((s, d) => s + d.dealValueAED, 0);
@@ -144,8 +139,7 @@ export default function DashboardClient({ initialDb }: { initialDb: CrmDatabase 
 
       {/* Quick Stats Card */}
       <section className="rounded-[18px] border border-[#ECECEC] bg-white p-6">
-        <h2 className="font-sans text-[20px] font-semibold text-[#111111]">Quick Stats</h2>
-        <p className="mb-4 mt-1 text-[#8A8A8A]">{weekOrders} new booking requests in the last 7 days</p>
+        <h2 className="mb-4 font-sans text-[20px] font-semibold text-[#111111]">Quick Stats</h2>
         <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 xl:grid-cols-6">
           {stats.map((s, i) => {
             const on = activeStat === i;
@@ -240,7 +234,7 @@ export default function DashboardClient({ initialDb }: { initialDb: CrmDatabase 
                   <span className="min-w-0 flex-1">
                     <b className="block truncate font-semibold text-[#111111]">{o.contactName}</b>
                     <small className="block truncate text-[13px] text-[#8A8A8A]">
-                      {o.reference || o.id} · {formatAED(o.dealValueAED)}
+                      {formatAED(o.dealValueAED)}
                     </small>
                   </span>
                   <span className="rounded-lg bg-[#F4F4F4] px-3 py-1 text-[13px] text-[#444444]">

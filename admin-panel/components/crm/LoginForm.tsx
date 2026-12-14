@@ -48,8 +48,8 @@ export default function LoginForm({
         onSubmit={onSubmit}
         className="grid w-full max-w-[380px] gap-3 rounded-[18px] border border-[#ECECEC] bg-white p-8"
       >
+        <div className="text-[12px] font-medium text-[#8A8A8A]">{businessName}</div>
         <h1 className="font-sans text-[22px] font-bold text-[#111111]">Admin login</h1>
-        <p className="text-[#8A8A8A]">Enter your {businessName} CRM credentials.</p>
 
         <input
           id="crm-email"

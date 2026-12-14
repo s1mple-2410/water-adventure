@@ -353,12 +353,9 @@ export default function SafetyClient({
       {/* Declare Weather / Sea Condition Event + Live Impact Preview */}
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <section className="rounded-[18px] border border-[#ECECEC] bg-white p-6">
-          <h2 className="mb-1 font-sans text-[17px] font-semibold text-[#111111]">
+          <h2 className="mb-4 font-sans text-[17px] font-semibold text-[#111111]">
             Declare Weather / Sea-Condition Override
           </h2>
-          <p className="mb-4 text-[13px] text-[#8A8A8A]">
-            Select affected JBR centre(s), date, time window, and sea-state reason.
-          </p>
 
           <form onSubmit={handleDeclare} className="grid gap-3.5 text-[14px]">
             <div>
@@ -489,10 +486,7 @@ export default function SafetyClient({
 
         {/* Live Impact Preview Card */}
         <section className="rounded-[18px] border border-[#ECECEC] bg-white p-6">
-          <h3 className="font-sans text-[17px] font-semibold text-[#111111]">Live Impact Preview</h3>
-          <p className="mb-4 text-[13px] text-[#8A8A8A]">
-            Bookings &amp; beach assets affected on {formatShortDate(isoDate)} ({timeWindow})
-          </p>
+          <h3 className="mb-4 font-sans text-[17px] font-semibold text-[#111111]">Live Impact Preview</h3>
 
           <div className="mb-4">
             <div className="mb-2 text-[12px] font-semibold uppercase text-[#8A8A8A]">
